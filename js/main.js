@@ -60,8 +60,9 @@ if(f){const q=new URLSearchParams(location.search),sel=f.formule||f.service,req=
       if(r.ok&&String(js.success)!=='false'){f.reset();upd();show('Merci ! Votre demande ('+dem+') est bien envoyée, nous revenons vers vous très vite.','ok')}
       else{const act=/activat/i.test(js.message||'');m.className='msg er';m.innerHTML='';
         m.append(act?"Première utilisation : un e-mail d'activation vient d'être envoyé au propriétaire du site. Votre message n'est pas encore parti. ":"L'envoi automatique a échoué. ");
+        const dt=document.createElement('small');dt.style.cssText='display:block;opacity:.8;font-weight:400;margin-top:6px';dt.textContent='Détail technique : code '+r.status+(js.message?' – '+js.message:'');m.append(dt);
         const a=document.createElement('a');a.href=mail();a.textContent='Envoyer ma demande par e-mail';a.className='btn p';a.style.cssText='display:inline-block;margin-top:10px';m.append(a)}}
-    catch(_){clearTimeout(tm);m.className='msg er';m.innerHTML='';m.append(ac.signal.aborted?"Le service d'envoi ne répond pas. Votre message n'est pas parti. ":"L'envoi automatique a échoué (connexion ou bloqueur). ");
+    catch(err){clearTimeout(tm);console.error('Formulaire :',err);m.className='msg er';m.innerHTML='';m.append(ac.signal.aborted?"Le service d'envoi ne répond pas. Votre message n'est pas parti. ":"L'envoi automatique a échoué (connexion ou bloqueur). ");
       const a=document.createElement('a');a.href=mail();a.textContent='Envoyer ma demande par e-mail';a.className='btn p';a.style.cssText='display:inline-block;margin-top:10px';m.append(a)}
     btn.disabled=false;btn.textContent=t0;m.scrollIntoView({block:'center',behavior:'smooth'})})}
 })();
