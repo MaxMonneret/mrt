@@ -34,4 +34,15 @@ if(f){const p=new URLSearchParams(location.search).get('formule');if(p&&f.formul
       if(!r.ok)throw 0;f.reset();show('Merci ! Votre demande est bien envoyée, nous revenons vers vous très vite.','ok')}
     catch(_){show("L'envoi a échoué. Écrivez-nous directement à "+C.CONTACT_EMAIL+".",'er')}
     btn.disabled=false})}
+
+// mot qui change dans le titre
+const rot=document.getElementById('rot');
+if(rot){const w=['mariage','anniversaire','soirée','événement'];let i=0;setInterval(()=>{rot.classList.add('out');setTimeout(()=>{i=(i+1)%w.length;rot.textContent=w[i];rot.classList.remove('out')},350)},2400)}
+// effet 3D léger sur les cartes
+document.querySelectorAll('.tilt').forEach(el=>{
+  el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-3px)'});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''})});
+// parallaxe du fond + barre d'action mobile
+const bg=document.querySelector('.hero>img.bg'),st=document.getElementById('sticky');
+addEventListener('scroll',()=>{const y=scrollY;if(bg&&y<900)bg.style.marginTop=(y*.12)+'px';if(st)st.classList.toggle('on',y>520)},{passive:true});
 })();
