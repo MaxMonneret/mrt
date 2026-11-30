@@ -3,6 +3,7 @@ window.MRT = {
   // Adresse e-mail qui reçoit les demandes du formulaire de contact.
   // Tant qu'elle est vide, le formulaire affiche un message et n'envoie rien.
   CONTACT_EMAIL: "maxrallye@hotmail.fr",
+  FORM_TIMEOUT: 8000,
   FORM_ID: "b879cd84d129ac657c9440ab214de4c2",
   // Réseaux sociaux (laisser vide pour masquer)
   INSTAGRAM: "",
