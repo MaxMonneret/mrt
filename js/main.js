@@ -25,9 +25,10 @@ if(v){const L=(C.VIDEOS||[]).filter(x=>x&&x.id),ids=(C.YOUTUBE_IDS||[]).filter(B
     if(types.length>1){const bar=document.createElement('div');bar.className='vfilter';
       ['Tous',...types].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';
         b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');v.querySelectorAll('.vid').forEach(d=>{d.style.display=(!i||d.dataset.type===t)?'':'none'})};bar.appendChild(b)});v.before(bar)}}
-  else if(ch){v.classList.add('multi');const n=C.PLAYLIST_COUNT||6,st=C.PLAYLIST_START||0,pl=C.PLAYLIST_ID||('UU'+ch.slice(2));
-    for(let i=0;i<n;i++){const d=document.createElement('div');d.className='vid';
-      d.innerHTML='<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list='+pl+'&index='+(st+i)+'&rel=0" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vidéo '+(i+1)+'"></iframe>';v.appendChild(d)}}
+  else if(ch){v.classList.add('single');const pl=C.PLAYLIST_ID||('UU'+ch.slice(2));
+    const d=document.createElement('div');d.className='vid';
+    d.innerHTML='<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list='+pl+'&rel=0" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vidéos du MRT"></iframe>';v.appendChild(d);
+    const p=document.createElement('p');p.className='cap';p.innerHTML='Utilisez les flèches du lecteur ou la liste de lecture pour passer d\'une vidéo à l\'autre. <a href="https://www.youtube.com/playlist?list='+pl+'" target="_blank" rel="noopener">Ouvrir la playlist →</a>';v.after(p)}
   else v.outerHTML='<div class="soon">Les vidéos du MRT arrivent bientôt.</div>';
   if(C.YOUTUBE_URL){const a=document.createElement('p');a.className='cap';a.innerHTML='<a href="'+C.YOUTUBE_URL+'" target="_blank" rel="noopener">Toutes les vidéos sur YouTube →</a>';(v.isConnected?v:document.getElementById('videos').querySelector('.wrap')).after?.call(v.isConnected?v:document.getElementById('videos').querySelector('.wrap'),a)}}
 // réseaux + contact conditionnels
