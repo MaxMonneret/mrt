@@ -25,7 +25,9 @@ if(v){const L=(C.VIDEOS||[]).filter(x=>x&&x.id),ids=(C.YOUTUBE_IDS||[]).filter(B
     if(types.length>1){const bar=document.createElement('div');bar.className='vfilter';
       ['Tous',...types].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='on';
         b.onclick=()=>{bar.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');v.querySelectorAll('.vid').forEach(d=>{d.style.display=(!i||d.dataset.type===t)?'':'none'})};bar.appendChild(b)});v.before(bar)}}
-  else if(ch)mk('https://www.youtube-nocookie.com/embed/videoseries?list=UU'+ch.slice(2)+'&autoplay=1&rel=0',null,'Les vidéos de la chaîne Maxime Monneret');
+  else if(ch){v.classList.add('multi');const n=C.PLAYLIST_COUNT||6,st=C.PLAYLIST_START||0;
+    for(let i=0;i<n;i++){const d=document.createElement('div');d.className='vid';
+      d.innerHTML='<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UU'+ch.slice(2)+'&index='+(st+i)+'&rel=0" allow="encrypted-media; picture-in-picture" allowfullscreen title="Vidéo '+(i+1)+'"></iframe>';v.appendChild(d)}}
   else v.outerHTML='<div class="soon">Les vidéos du MRT arrivent bientôt.</div>';
   if(C.YOUTUBE_URL){const a=document.createElement('p');a.className='cap';a.innerHTML='<a href="'+C.YOUTUBE_URL+'" target="_blank" rel="noopener">Toutes les vidéos sur YouTube →</a>';(v.isConnected?v:document.getElementById('videos').querySelector('.wrap')).after?.call(v.isConnected?v:document.getElementById('videos').querySelector('.wrap'),a)}}
 // réseaux + contact conditionnels
@@ -45,8 +47,8 @@ if(f){const q=new URLSearchParams(location.search),sel=f.formule||f.service,req=
   f.addEventListener('submit',async e=>{e.preventDefault();if(f.website.value)return;
     if(!f.nom.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){show("Merci d'indiquer votre nom et une adresse e-mail valide.","er");return}
     if(!C.CONTACT_EMAIL){show("Le formulaire n'est pas encore activé. Merci de revenir très bientôt !","er");return}
-    const d=Object.fromEntries(new FormData(f).entries());delete d.website;
-    const dem=label();d={demande:dem,...d};d._subject='Devis '+dem+' – '+(d.nom||'');d._template='table';d._captcha='false';d._replyto=d.email;
+    const d0=Object.fromEntries(new FormData(f).entries());delete d0.website;
+    const dem=label();const d={demande:dem,...d0};d._subject='Devis '+dem+' – '+(d.nom||'');d._template='table';d._captcha='false';d._replyto=d.email;
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;
     try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(C.CONTACT_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
       if(!r.ok)throw 0;f.reset();upd();show('Merci ! Votre demande ('+dem+') est bien envoyée, nous revenons vers vous très vite.','ok')}

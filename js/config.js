@@ -14,6 +14,9 @@ window.MRT = {
   // { id: "dQw4w9WgXcQ", titre: "Rallye de ... – on-board Clio", type: "On-board" }
   // type : "On-board" ou "Extérieur" (ajoute des filtres automatiquement)
   VIDEOS: [],
+  // Galerie automatique : nombre de vidéos affichées (les plus récentes de la chaîne) et position de départ
+  PLAYLIST_COUNT: 6,
+  PLAYLIST_START: 0,
   // Crédit photo affiché en bas de page
   PHOTO_CREDIT: "Photos : © leurs auteurs.",
   // Nombre de photos dans img/ (rallye-01.jpg, rallye-02.jpg…)
