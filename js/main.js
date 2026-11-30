@@ -52,7 +52,7 @@ if(f){const q=new URLSearchParams(location.search),sel=f.formule||f.service,req=
     const dem=label();const d={demande:dem,...d0};d._subject='Devis '+dem+' – '+(d.nom||'');d._template='table';d._captcha='false';d._replyto=d.email;
     const btn=f.querySelector('button[type=submit]');const t0=btn.textContent;btn.disabled=true;btn.textContent='Envoi en cours…';show('Envoi en cours…','ok');m.scrollIntoView({block:'center',behavior:'smooth'});
     const mail=()=>'mailto:'+C.CONTACT_EMAIL+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(Object.entries(d0).filter(([k])=>k[0]!=='_').map(([k,v])=>k+' : '+v).join('\n')+'\n\nDemande : '+dem);
-    try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(C.CONTACT_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+    try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(C.FORM_ID||C.CONTACT_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
       let js={};try{js=await r.json()}catch(_){}
       if(r.ok&&String(js.success)!=='false'){f.reset();upd();show('Merci ! Votre demande ('+dem+') est bien envoyée, nous revenons vers vous très vite.','ok')}
       else{const act=/activat/i.test(js.message||'');m.className='msg er';m.innerHTML='';
