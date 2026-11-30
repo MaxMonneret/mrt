@@ -41,7 +41,7 @@ const f=document.getElementById('cform');
 if(f){const q=new URLSearchParams(location.search),sel=f.formule||f.service,req=document.getElementById('creq');
   if(sel){const v=q.get(f.formule?'formule':'service');if(v){const o=[...sel.options].find(o=>o.value===v||o.text===v);if(o)sel.value=o.value||o.text}}
   const label=()=>{if(f.formule)return 'Photobooth'+(f.formule.value?' – formule '+f.formule.options[f.formule.selectedIndex].text:' – formule à définir');
-    if(f.service)return 'Atelier – '+f.service.value;return 'Contact'};
+    if(f.service)return (f.dataset.dem||'Atelier')+' – '+f.service.value;return 'Contact'};
   const upd=()=>{if(req)req.textContent='Votre demande : '+label()};upd();if(sel)sel.addEventListener('change',upd);
   if(req&&location.hash==='#contact'&&q.toString())setTimeout(()=>req.scrollIntoView({block:'center',behavior:'smooth'}),400);
   const m=document.getElementById('cmsg');const show=(t,k)=>{m.className='msg '+k;m.textContent=t};

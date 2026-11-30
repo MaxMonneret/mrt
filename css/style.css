@@ -218,3 +218,11 @@ nav.top .brand img{height:46px}
 .msg{scroll-margin-bottom:120px}.msg.ok,.msg.er{padding:16px 18px;border-radius:14px;font-weight:600;margin-top:16px}.msg.ok{background:rgba(40,167,90,.18);border:1px solid #28a75a}.msg.er{background:rgba(232,32,42,.16);border:1px solid #e8202a}
 
 .otit{text-align:center;margin:50px 0 10px}
+/* page informatique : fenêtre de code décorative */
+.itart{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#1b1b21,var(--card));overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:520px;width:100%;margin-inline:auto}
+.itart .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.itart .bar i{width:11px;height:11px;border-radius:50%;background:#3a3a42;display:block}.itart .bar i:first-child{background:var(--red)}.itart .bar i:nth-child(2){background:var(--gold)}
+.itart .code{padding:22px 20px;display:grid;gap:12px}
+.itart .code b{display:block;height:10px;border-radius:6px;background:#2f2f37}
+.itart .code b.g{background:var(--gold);opacity:.85}.itart .code b.r{background:var(--red2);opacity:.9}
+.itart.big .code{padding:28px 24px;gap:15px}.itart.big .code b{height:12px}
