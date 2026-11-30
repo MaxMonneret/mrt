@@ -14,11 +14,14 @@ if(lb){lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.clas
   addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)})}
 // vidéos YouTube (chargées au clic, sans cookies)
 const v=document.getElementById('vids');
-if(v){const ids=(C.YOUTUBE_IDS||[]).filter(Boolean);
-  if(!ids.length){v.outerHTML='<div class="soon">Les vidéos du MRT arrivent bientôt.</div>'}
-  else ids.forEach(id=>{const d=document.createElement('div');d.className='vid';
-    d.innerHTML='<button aria-label="Lire la vidéo"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><i></i></button>';
-    d.firstChild.onclick=()=>{d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vidéo MRT"></iframe>'};v.appendChild(d)})}
+if(v){const ids=(C.YOUTUBE_IDS||[]).filter(Boolean),ch=C.YOUTUBE_CHANNEL_ID;
+  const mk=(src,thumb)=>{const d=document.createElement('div');d.className='vid';
+    d.innerHTML='<button aria-label="Lire la vidéo">'+(thumb?'<img src="'+thumb+'" alt="" loading="lazy">':'<img src="img/rallye-05.jpg" alt="" loading="lazy">')+'<i></i></button>';
+    d.firstChild.onclick=()=>{d.innerHTML='<iframe src="'+src+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vidéo MRT"></iframe>'};v.appendChild(d)};
+  ids.forEach(id=>mk('https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0','https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'));
+  if(ch&&!ids.length)mk('https://www.youtube-nocookie.com/embed/videoseries?list=UU'+ch.slice(2)+'&autoplay=1&rel=0');
+  if(C.YOUTUBE_URL){const a=document.createElement('p');a.className='cap';a.innerHTML='<a href="'+C.YOUTUBE_URL+'" target="_blank" rel="noopener">Toutes les vidéos sur YouTube →</a>';v.after(a)}
+  if(!ids.length&&!ch)v.outerHTML='<div class="soon">Les vidéos du MRT arrivent bientôt.</div>'}
 // réseaux + contact conditionnels
 document.querySelectorAll('[data-social]').forEach(a=>{const u=C[a.dataset.social.toUpperCase()];if(u)a.href=u;else a.remove()});
 // formulaire de contact

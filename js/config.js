@@ -6,7 +6,9 @@ window.MRT = {
   // Réseaux sociaux (laisser vide pour masquer)
   INSTAGRAM: "",
   FACEBOOK: "",
-  // Vidéos YouTube : mettre l'identifiant (la partie après "v=" dans l'adresse), ex. "dQw4w9WgXcQ"
+  // Vidéos : la chaîne YouTube s'affiche automatiquement (dernières vidéos). Pour mettre en avant des vidéos précises, ajouter leurs identifiants ci-dessous. Identifiant = l'identifiant (la partie après "v=" dans l'adresse), ex. "dQw4w9WgXcQ"
+  YOUTUBE_CHANNEL_ID: "UCLtA5LeobMoSt9VtWzEmoYg",
+  YOUTUBE_URL: "https://www.youtube.com/@maximemonneret",
   YOUTUBE_IDS: [],
   // Crédit photo affiché en bas de page
   PHOTO_CREDIT: "Photos : © leurs auteurs.",
