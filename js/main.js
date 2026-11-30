@@ -31,7 +31,7 @@ if(f){const p=new URLSearchParams(location.search).get('formule');if(p&&f.formul
   f.addEventListener('submit',async e=>{e.preventDefault();if(f.website.value)return;
     if(!C.CONTACT_EMAIL){show("Le formulaire n'est pas encore activé. Merci de revenir très bientôt !","er");return}
     const d=Object.fromEntries(new FormData(f).entries());delete d.website;
-    d._subject='Demande photobooth 2027 – '+(d.nom||'');d._template='table';d._captcha='false';
+    d._subject='Demande MRT – '+(d.nom||'');d._template='table';d._captcha='false';
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;
     try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(C.CONTACT_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
       if(!r.ok)throw 0;f.reset();show('Merci ! Votre demande est bien envoyée, nous revenons vers vous très vite.','ok')}
