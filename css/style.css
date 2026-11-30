@@ -180,3 +180,8 @@ nav.top .brand img{height:46px}
 .ticks li{padding-left:28px;position:relative;color:#e4e4e7}.ticks li::before{content:"✓";position:absolute;left:0;color:var(--red2);font-weight:800}
 
 .vids{grid-template-columns:minmax(0,820px);justify-content:center}.cap a{color:var(--red2);font-weight:700}
+
+.reqchip{display:inline-block;margin:24px 0 0;padding:10px 16px;border-radius:12px;background:rgba(232,32,42,.14);border:1px solid rgba(232,32,42,.45);font-weight:700;color:#fff}
+.reqchip:empty{display:none}
+.card .cl{display:inline-block;margin-top:14px;color:var(--red2);font-weight:700;text-decoration:none}
+.card .cl:hover{text-decoration:underline}

@@ -26,26 +26,21 @@ if(v){const ids=(C.YOUTUBE_IDS||[]).filter(Boolean),ch=C.YOUTUBE_CHANNEL_ID;
 document.querySelectorAll('[data-social]').forEach(a=>{const u=C[a.dataset.social.toUpperCase()];if(u)a.href=u;else a.remove()});
 // formulaire de contact
 const f=document.getElementById('cform');
-if(f){const p=new URLSearchParams(location.search).get('formule');if(p&&f.formule)f.formule.value=p;
+if(f){const q=new URLSearchParams(location.search),sel=f.formule||f.service,req=document.getElementById('creq');
+  if(sel){const v=q.get(f.formule?'formule':'service');if(v){const o=[...sel.options].find(o=>o.value===v||o.text===v);if(o)sel.value=o.value||o.text}}
+  const label=()=>{if(f.formule)return 'Photobooth'+(f.formule.value?' – formule '+f.formule.options[f.formule.selectedIndex].text:' – formule à définir');
+    if(f.service)return 'Atelier – '+f.service.value;return 'Contact'};
+  const upd=()=>{if(req)req.textContent='Votre demande : '+label()};upd();if(sel)sel.addEventListener('change',upd);
+  if(req&&location.hash==='#contact'&&q.toString())setTimeout(()=>req.scrollIntoView({block:'center',behavior:'smooth'}),400);
   const m=document.getElementById('cmsg');const show=(t,k)=>{m.className='msg '+k;m.textContent=t};
   f.addEventListener('submit',async e=>{e.preventDefault();if(f.website.value)return;
+    if(!f.nom.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){show("Merci d'indiquer votre nom et une adresse e-mail valide.","er");return}
     if(!C.CONTACT_EMAIL){show("Le formulaire n'est pas encore activé. Merci de revenir très bientôt !","er");return}
     const d=Object.fromEntries(new FormData(f).entries());delete d.website;
-    d._subject='Demande MRT – '+(d.nom||'');d._template='table';d._captcha='false';
+    const dem=label();d={demande:dem,...d};d._subject='Devis '+dem+' – '+(d.nom||'');d._template='table';d._captcha='false';d._replyto=d.email;
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;
     try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(C.CONTACT_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
-      if(!r.ok)throw 0;f.reset();show('Merci ! Votre demande est bien envoyée, nous revenons vers vous très vite.','ok')}
+      if(!r.ok)throw 0;f.reset();upd();show('Merci ! Votre demande ('+dem+') est bien envoyée, nous revenons vers vous très vite.','ok')}
     catch(_){show("L'envoi a échoué. Écrivez-nous directement à "+C.CONTACT_EMAIL+".",'er')}
     btn.disabled=false})}
-
-// mot qui change dans le titre
-const rot=document.getElementById('rot');
-if(rot){const w=['mariage','anniversaire','soirée','événement'];let i=0;setInterval(()=>{rot.classList.add('out');setTimeout(()=>{i=(i+1)%w.length;rot.textContent=w[i];rot.classList.remove('out')},350)},2400)}
-// effet 3D léger sur les cartes
-document.querySelectorAll('.tilt').forEach(el=>{
-  el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-3px)'});
-  el.addEventListener('pointerleave',()=>{el.style.transform=''})});
-// parallaxe du fond + barre d'action mobile
-const bg=document.querySelector('.hero>img.bg'),st=document.getElementById('sticky');
-addEventListener('scroll',()=>{const y=scrollY;if(bg&&y<900)bg.style.marginTop=(y*.12)+'px';if(st)st.classList.toggle('on',y>520)},{passive:true});
 })();
