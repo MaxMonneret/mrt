@@ -30,6 +30,9 @@ if(v){const L=(C.VIDEOS||[]).filter(x=>x&&x.id),ids=(C.YOUTUBE_IDS||[]).filter(B
   if(C.YOUTUBE_URL){const a=document.createElement('p');a.className='cap';a.innerHTML='<a href="'+C.YOUTUBE_URL+'" target="_blank" rel="noopener">Toutes les vidéos sur YouTube →</a>';(v.isConnected?v:document.getElementById('videos').querySelector('.wrap')).after?.call(v.isConnected?v:document.getElementById('videos').querySelector('.wrap'),a)}}
 // réseaux + contact conditionnels
 document.querySelectorAll('[data-social]').forEach(a=>{const u=C[a.dataset.social.toUpperCase()];if(u)a.href=u;else a.remove()});
+// photos de l'atelier : s'affichent automatiquement si img/atelier-01.jpg, atelier-02.jpg… existent
+const sh=document.getElementById('ashots');
+if(sh){for(let i=1;i<=12;i++){const im=new Image();im.alt="L'atelier MRT";im.loading='lazy';im.onload=()=>{sh.hidden=false;sh.appendChild(im)};im.src='img/atelier-'+String(i).padStart(2,'0')+'.jpg'}}
 // formulaire de contact
 const f=document.getElementById('cform');
 if(f){const q=new URLSearchParams(location.search),sel=f.formule||f.service,req=document.getElementById('creq');
