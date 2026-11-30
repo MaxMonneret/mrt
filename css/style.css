@@ -214,3 +214,5 @@ nav.top .brand img{height:46px}
 @media(max-width:760px){.svc{grid-template-columns:1fr}.svc:nth-of-type(even) .sp{order:0}}
 
 .vids.single{display:block;max-width:900px;margin-inline:auto}.vids.single .vid{aspect-ratio:16/9}.vids.single iframe{width:100%;height:100%;border:0;border-radius:18px}
+
+.msg{scroll-margin-bottom:120px}.msg.ok,.msg.er{padding:16px 18px;border-radius:14px;font-weight:600;margin-top:16px}.msg.ok{background:rgba(40,167,90,.18);border:1px solid #28a75a}.msg.er{background:rgba(232,32,42,.16);border:1px solid #e8202a}
