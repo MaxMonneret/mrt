@@ -2,7 +2,7 @@
 window.MRT = {
   // Adresse e-mail qui reçoit les demandes du formulaire de contact.
   // Tant qu'elle est vide, le formulaire affiche un message et n'envoie rien.
-  CONTACT_EMAIL: "",
+  CONTACT_EMAIL: "maxrally@hotmail.fr",
   // Réseaux sociaux (laisser vide pour masquer)
   INSTAGRAM: "",
   FACEBOOK: "",
@@ -10,6 +10,10 @@ window.MRT = {
   YOUTUBE_CHANNEL_ID: "UCLtA5LeobMoSt9VtWzEmoYg",
   YOUTUBE_URL: "https://www.youtube.com/@maximemonneret",
   YOUTUBE_IDS: [],
+  // Vidéos mises en avant, avec catégorie. Exemple :
+  // { id: "dQw4w9WgXcQ", titre: "Rallye de ... – on-board Clio", type: "On-board" }
+  // type : "On-board" ou "Extérieur" (ajoute des filtres automatiquement)
+  VIDEOS: [],
   // Crédit photo affiché en bas de page
   PHOTO_CREDIT: "Photos : © leurs auteurs.",
   // Nombre de photos dans img/ (rallye-01.jpg, rallye-02.jpg…)

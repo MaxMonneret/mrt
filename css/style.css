@@ -185,3 +185,9 @@ nav.top .brand img{height:46px}
 .reqchip:empty{display:none}
 .card .cl{display:inline-block;margin-top:14px;color:var(--red2);font-weight:700;text-decoration:none}
 .card .cl:hover{text-decoration:underline}
+
+.vids.multi{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));justify-content:stretch}
+.vt{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;text-align:left;color:#fff;font-size:15px}
+.vfilter{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.vfilter button{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#fff;font:600 14px var(--sans);cursor:pointer}
+.vfilter button.on{background:var(--red);border-color:var(--red)}
